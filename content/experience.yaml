@@ -1,0 +1,37 @@
+# TODO: Replace with real experience entries.
+- id: "independent-ai-consultant"
+  company: "Independent"
+  role: "Software & AI Engineer"
+  type: "freelance"
+  location: "Remote"
+  start: "2024-01"
+  summary: "Architecting customized LLM workflows, evaluation frameworks, and high-performance web products for global tech startups."
+  highlights:
+    - "Designed RAG architectures with pgvector achieving sub-50ms query turnaround times."
+    - "Authored robust TypeScript libraries and interactive dashboards using Next.js App Router."
+    - "Implemented automated CI quality gates with 95%+ unit test coverage."
+  tech:
+    - "TypeScript"
+    - "Python"
+    - "Next.js"
+    - "PostgreSQL"
+    - "Tailwind CSS"
+
+- id: "tech-labs-senior-engineer"
+  company: "ScaleTech Labs"
+  role: "Fullstack Software Engineer"
+  type: "full-time"
+  location: "Jakarta, Indonesia"
+  start: "2022-03"
+  end: "2023-12"
+  summary: "Led frontend architecture and developer tooling for core SaaS analytics platforms."
+  highlights:
+    - "Migrated legacy SPA architecture to modern Server-Driven UI, improving initial load times by 48%."
+    - "Standardized design tokens and reusable UI component primitives across five product squads."
+    - "Mentored 6 junior engineers on TypeScript, test-driven development, and accessibility."
+  tech:
+    - "React"
+    - "TypeScript"
+    - "Node.js"
+    - "Docker"
+    - "GraphQL"

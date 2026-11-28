@@ -1,0 +1,48 @@
+---
+# TODO: Replace with real project details.
+title: RAG Assistant
+description: Internal document assistant powered by LLMs with hybrid retrieval and automated evaluation.
+category: ai-ml
+visibility: public
+status: active
+featured: true
+pinnedOrder: 1
+topics:
+  - llm
+  - rag
+  - pgvector
+  - nextjs
+languages:
+  TypeScript: 55
+  Python: 45
+role: Lead engineer
+repo: satriadev/rag-assistant
+demoUrl: https://rag-demo.example.com
+cover: /projects/rag-assistant-cover.png
+startDate: "2025-06-01"
+updatedAt: "2025-11-10"
+---
+
+# RAG Assistant
+
+An enterprise knowledge retrieval system designed to make internal documentation search conversational, accurate, and source-verifiable.
+
+## Overview
+
+Traditional search systems fail when technical vocabulary is spread across fragmented documentation. RAG Assistant combines dense vector search with BM25 lexical ranking to deliver high-precision answers backed by verifiable source citations.
+
+```typescript
+import { hybridSearch } from "@app/retrieval";
+
+const results = await hybridSearch({
+  query: "How do we handle JWT rotation?",
+  alpha: 0.65,
+  topK: 5,
+});
+```
+
+## Architecture
+
+- **Ingestion pipeline:** Python-based document chunker with semantic splitting and metadata enrichment.
+- **Vector database:** PostgreSQL with pgvector and HNSW indexing for sub-50ms query latency.
+- **Frontend:** Next.js App Router with streaming responses and citation badges.

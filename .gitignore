@@ -23,6 +23,9 @@
 # production
 /build
 
+# velite
+/.velite/
+
 # misc
 .DS_Store
 *.pem

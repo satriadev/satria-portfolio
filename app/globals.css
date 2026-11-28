@@ -333,3 +333,22 @@
     cursor: pointer;
   }
 }
+
+/* Highlighted code themes (rehype-pretty-code + shiki) */
+html[data-theme="light"] pre[data-theme*="github-light"],
+html[data-theme="light"] code[data-theme*="github-light"] {
+  color: var(--shiki-light, inherit);
+}
+
+html[data-theme="dark"] pre[data-theme*="github-dark"],
+html[data-theme="dark"] code[data-theme*="github-dark"] {
+  color: var(--shiki-dark, inherit);
+}
+
+html[data-theme="light"] span[data-line] span {
+  color: var(--shiki-light, inherit);
+}
+
+html[data-theme="dark"] span[data-line] span {
+  color: var(--shiki-dark, inherit);
+}

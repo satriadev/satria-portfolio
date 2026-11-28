@@ -1,0 +1,20 @@
+# TODO: Replace with the owner's actual profile details.
+name: "Satria Mahatama"
+username: "satriadev"
+avatar: "/avatar.png"
+bio: "Software & AI Engineer passionate about LLM systems, developer tooling, and accessible interfaces."
+status:
+  emoji: "🚀"
+  text: "Building intelligent tools"
+  busy: false
+company: "Independent"
+location: "Indonesia"
+timezone: "Asia/Makassar"
+email: "satria@example.com"
+website: "https://satria.dev"
+socials:
+  github: "https://github.com/satriadev"
+  linkedin: "https://www.linkedin.com/in/satriadev"
+  x: "https://x.com/satriadev"
+resumeUrl: "/resume.pdf"
+openToWork: true
