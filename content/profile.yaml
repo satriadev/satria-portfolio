@@ -1,7 +1,7 @@
 # TODO: Replace with the owner's actual profile details.
 name: "Satria Mahatama"
 username: "satriadev"
-avatar: "/avatar.png"
+avatar: "/avatar.svg"
 bio: "Software & AI Engineer passionate about LLM systems, developer tooling, and accessible interfaces."
 status:
   emoji: "🚀"

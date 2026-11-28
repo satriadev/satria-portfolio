@@ -1,13 +1,15 @@
-// TODO: replace placeholder values with the real profile details.
+// Site configuration synchronized with content/profile.yaml
+// TODO: Replace with your customized portfolio details.
 export const site = {
-  name: "Your Name",
-  username: "username",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://namaanda.dev",
-  description: "Personal portfolio of a software and AI engineer.",
+  name: "Satria Mahatama",
+  username: "satriadev",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://satria.dev",
+  description:
+    "Personal portfolio of Satria Mahatama, a Software & AI Engineer passionate about LLMs, developer tooling, and accessible interfaces.",
   socials: {
-    github: "https://github.com/username",
-    linkedin: "https://www.linkedin.com/in/username",
-    x: "https://x.com/username",
+    github: "https://github.com/satriadev",
+    linkedin: "https://www.linkedin.com/in/satriadev",
+    x: "https://x.com/satriadev",
   },
 } as const;
 
