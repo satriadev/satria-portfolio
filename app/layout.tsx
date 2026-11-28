@@ -1,6 +1,29 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
+
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { ThemeProvider } from "@/components/layout/ThemeProvider";
+import { UnderlineNav } from "@/components/layout/UnderlineNav";
 
 import "./globals.css";
+
+const monaSans = localFont({
+  src: "../public/fonts/MonaSans-Variable.woff2",
+  weight: "200 900",
+  variable: "--font-mona-sans",
+  display: "swap",
+  fallback: ["-apple-system", "Segoe UI", "Noto Sans", "Helvetica", "Arial", "sans-serif"],
+});
+
+const monaspaceNeon = localFont({
+  src: "../public/fonts/MonaspaceNeon-Variable.woff2",
+  weight: "200 800",
+  variable: "--font-monaspace-neon",
+  display: "swap",
+  preload: false,
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+});
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -9,8 +32,27 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${monaSans.variable} ${monaspaceNeon.variable}`}
+    >
+      <body className="flex min-h-dvh flex-col bg-bg-default font-sans text-sm text-fg-default antialiased">
+        <ThemeProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border focus:border-border-default focus:bg-bg-default focus:px-4 focus:py-2 focus:text-accent-fg focus:shadow-lg"
+          >
+            Skip to content
+          </a>
+          <Header />
+          <UnderlineNav />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </ThemeProvider>
+      </body>
     </html>
   );
 }
