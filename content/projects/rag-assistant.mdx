@@ -23,9 +23,11 @@ startDate: "2025-06-01"
 updatedAt: "2025-11-10"
 ---
 
-# RAG Assistant
-
 An enterprise knowledge retrieval system designed to make internal documentation search conversational, accurate, and source-verifiable.
+
+<Callout type="tip" title="Design principle">
+  Every answer must include at least one verifiable source citation.
+</Callout>
 
 ## Overview
 
@@ -46,3 +48,9 @@ const results = await hybridSearch({
 - **Ingestion pipeline:** Python-based document chunker with semantic splitting and metadata enrichment.
 - **Vector database:** PostgreSQL with pgvector and HNSW indexing for sub-50ms query latency.
 - **Frontend:** Next.js App Router with streaming responses and citation badges.
+
+## Results
+
+<Metric value="<50ms" label="p95 retrieval latency" />
+<Metric value="92%" label="answer accuracy" />
+<Metric value="1.2k" label="indexed documents" />

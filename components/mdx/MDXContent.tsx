@@ -1,13 +1,23 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import * as runtime from "react/jsx-runtime";
 
+import { Callout } from "@/components/mdx/Callout";
+import { CodeBlock } from "@/components/mdx/CodeBlock";
+import { Figure } from "@/components/mdx/Figure";
+import { Metric } from "@/components/mdx/Metric";
+
 type MDXComponents = Record<
   string,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   React.ComponentType<any>
 >;
 
-const sharedComponents: MDXComponents = {};
+const sharedComponents: MDXComponents = {
+  Callout,
+  Figure,
+  Metric,
+  pre: CodeBlock,
+};
 
 function evaluateMDX(code: string): {
   default: React.ComponentType<{ components?: MDXComponents }>;
