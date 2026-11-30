@@ -84,18 +84,19 @@ export function buildPortfolioQuery(
     variables[`owner${index}`] = repo.owner;
     variables[`name${index}`] = repo.name;
     variableDefs.push(`$owner${index}: String!`, `$name${index}: String!`);
-    return `    r${index}: repository(owner: $owner${index}, name: $name${index}) { ...RepoFields }`;
+    return `  r${index}: repository(owner: $owner${index}, name: $name${index}) { ...RepoFields }`;
   });
 
-  const userBody = [...USER_FIELDS.split("\n").map((line) => `    ${line}`), ...repoFields].join(
-    "\n",
-  );
+  const userBody = USER_FIELDS.split("\n")
+    .map((line) => `    ${line}`)
+    .join("\n");
 
   const document = [
     `query PortfolioData(${variableDefs.join(", ")}) {`,
     "  user(login: $username) {",
     userBody,
     "  }",
+    ...repoFields,
     "}",
   ];
 
@@ -203,10 +204,9 @@ export async function fetchGitHubData({
   }
 
   const repoStats: Record<string, RepoStats> = {};
-  const rawRepos = rawUser as Record<string, unknown>;
 
   repoRefs.forEach((repo, index) => {
-    const raw = rawRepos[`r${index}`];
+    const raw = data?.[`r${index}`];
     if (raw == null) return;
 
     const parsed = GitHubRepoSchema.safeParse(raw);

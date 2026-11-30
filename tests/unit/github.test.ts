@@ -7,6 +7,24 @@ import {
   parseRepo,
 } from "@/lib/github-fetch";
 
+function extractSelection(query: string, header: string): string {
+  const start = query.indexOf(header);
+  if (start === -1) throw new Error(`Missing selection: ${header}`);
+
+  const open = start + header.length - 1;
+  let depth = 0;
+
+  for (let index = open; index < query.length; index += 1) {
+    if (query[index] === "{") depth += 1;
+    if (query[index] === "}") {
+      depth -= 1;
+      if (depth === 0) return query.slice(open, index + 1);
+    }
+  }
+
+  throw new Error(`Unclosed selection: ${header}`);
+}
+
 describe("parseRepo", () => {
   it("accepts owner/name and bare names", () => {
     expect(parseRepo("satriadev/rag-assistant", "fallback")).toEqual({
@@ -28,17 +46,22 @@ describe("parseRepo", () => {
 });
 
 describe("buildPortfolioQuery", () => {
-  it("batches repositories inside the user selection", () => {
+  it("batches repositories at the query root", () => {
     const { query, variables } = buildPortfolioQuery("satriadev", [
       parseRepo("satriadev/rag-assistant", "satriadev"),
       parseRepo("satriadev/devpulse", "satriadev"),
     ]);
 
-    expect(query).toMatch(/user\(login: \$username\) \{[\s\S]*r0: repository/);
-    expect(query).toMatch(/user\(login: \$username\) \{[\s\S]*r1: repository/);
+    expect(query).toContain("r0: repository(owner: $owner0, name: $name0) { ...RepoFields }");
+    expect(query).toContain("r1: repository(owner: $owner1, name: $name1) { ...RepoFields }");
     expect(query).toContain("totalContributions");
     expect(query).toContain("contributionLevel");
     expect(query).toContain("fragment RepoFields on Repository");
+
+    const userSelection = extractSelection(query, "user(login: $username) {");
+    expect(userSelection).toContain("contributionsCollection");
+    expect(userSelection).not.toContain("r0:");
+
     expect(variables).toEqual({
       username: "satriadev",
       owner0: "satriadev",
@@ -73,17 +96,18 @@ describe("fetchGitHubData", () => {
         ],
       },
     },
-    r0: {
-      stargazerCount: 5,
-      forkCount: 1,
-      pushedAt: "2026-01-02T00:00:00Z",
-      primaryLanguage: { name: "TypeScript" },
-    },
+  };
+
+  const repo = {
+    stargazerCount: 5,
+    forkCount: 1,
+    pushedAt: "2026-01-02T00:00:00Z",
+    primaryLanguage: { name: "TypeScript" },
   };
 
   it("validates and maps a GraphQL response", async () => {
     const fetchImpl = vi.fn(async () =>
-      Response.json({ data: { user } }),
+      Response.json({ data: { user, r0: repo } }),
     ) as unknown as typeof fetch;
 
     const data = await fetchGitHubData({
