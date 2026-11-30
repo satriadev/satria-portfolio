@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "github:snapshot": "npx --yes tsx scripts/github-snapshot.ts"
   },
   "dependencies": {
     "@primer/octicons-react": "^19.43.0",
@@ -26,7 +27,8 @@
     "react-dom": "19.3.0",
     "rehype-pretty-code": "0.14.6",
     "shiki": "4.6.0",
-    "velite": "0.4.0"
+    "velite": "0.4.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.0",
