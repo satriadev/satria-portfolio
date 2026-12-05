@@ -1,8 +1,7 @@
-"use client";
+import type { ContributionCalendar } from "@/lib/github";
+import { cn } from "@/lib/utils";
 
-import { useState } from "react";
-
-import type { ContributionCalendar, ContributionDay } from "@/lib/github";
+import { ContributionTooltip } from "./ContributionTooltip";
 
 type ContributionGraphProps = {
   calendar: ContributionCalendar;
@@ -10,9 +9,38 @@ type ContributionGraphProps = {
 
 const dayLabels = ["", "Mon", "", "Wed", "", "Fri", ""];
 
-export function ContributionGraph({ calendar }: ContributionGraphProps) {
-  const [activeDay, setActiveDay] = useState<ContributionDay | null>(null);
+const levelClass = [
+  "bg-contribution-0",
+  "bg-contribution-1",
+  "bg-contribution-2",
+  "bg-contribution-3",
+  "bg-contribution-4",
+] as const;
 
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const monthFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function formatDate(iso: string) {
+  return dateFormatter.format(new Date(`${iso}T00:00:00Z`));
+}
+
+type MonthGroup = {
+  key: string;
+  label: string;
+  total: number;
+};
+
+export function ContributionGraph({ calendar }: ContributionGraphProps) {
   // Month label calculation
   const months: { label: string; weekIndex: number }[] = [];
   let lastMonth = -1;
@@ -29,18 +57,32 @@ export function ContributionGraph({ calendar }: ContributionGraphProps) {
     }
   });
 
-  function formatDate(iso: string) {
-    const d = new Date(iso + "T00:00:00Z");
-    return d.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      timeZone: "UTC",
+  // Monthly totals for the screen-reader table
+  const monthGroups: MonthGroup[] = [];
+
+  calendar.weeks.forEach((week) => {
+    week.days.forEach((day) => {
+      const date = new Date(`${day.date}T00:00:00Z`);
+      const key = `${date.getUTCFullYear()}-${date.getUTCMonth()}`;
+      const current = monthGroups.at(-1);
+
+      if (current?.key === key) {
+        current.total += day.count;
+      } else {
+        monthGroups.push({
+          key,
+          label: monthFormatter.format(date),
+          total: day.count,
+        });
+      }
     });
-  }
+  });
 
   return (
-    <section aria-labelledby="contributions-heading" className="space-y-2">
+    <section
+      aria-labelledby="contributions-heading"
+      className="space-y-2 [contain-intrinsic-size:auto_240px] [content-visibility:auto]"
+    >
       <div className="flex items-center justify-between">
         <h2 id="contributions-heading" className="text-sm font-semibold text-fg-default">
           {calendar.totalContributions.toLocaleString()} contributions in the last year
@@ -50,22 +92,20 @@ export function ContributionGraph({ calendar }: ContributionGraphProps) {
       <div className="relative rounded-md border border-border-default bg-bg-default p-4 shadow-xs">
         {/* Hidden screen-reader table for accessibility */}
         <table className="sr-only">
-          <caption>Contribution history for the past year</caption>
+          <caption>Contribution history for the past year, grouped by month</caption>
           <thead>
             <tr>
-              <th scope="col">Date</th>
+              <th scope="col">Month</th>
               <th scope="col">Contributions</th>
             </tr>
           </thead>
           <tbody>
-            {calendar.weeks.flatMap((w) =>
-              w.days.map((d) => (
-                <tr key={d.date}>
-                  <td>{d.date}</td>
-                  <td>{d.count} contributions</td>
-                </tr>
-              )),
-            )}
+            {monthGroups.map((month) => (
+              <tr key={month.key}>
+                <td>{month.label}</td>
+                <td>{month.total} contributions</td>
+              </tr>
+            ))}
           </tbody>
         </table>
 
@@ -73,12 +113,18 @@ export function ContributionGraph({ calendar }: ContributionGraphProps) {
         <div className="overflow-x-auto pb-2 pt-1" tabIndex={0} aria-label="Contribution grid">
           <div className="inline-block min-w-full">
             {/* Month labels */}
-            <div className="flex text-[10px] text-fg-muted pl-7 pb-1" aria-hidden="true">
-              {calendar.weeks.map((_, idx) => {
-                const month = months.find((m) => m.weekIndex === idx);
+            <div className="flex pb-1 pl-7 text-[10px] text-fg-muted" aria-hidden="true">
+              {months.map((month, index) => {
+                const next = months[index + 1];
+                const weeks = (next ? next.weekIndex : calendar.weeks.length) - month.weekIndex;
+
                 return (
-                  <span key={idx} className="w-[12px] mr-[3px] shrink-0 text-left">
-                    {month?.label ?? ""}
+                  <span
+                    key={`${month.label}-${month.weekIndex}`}
+                    className="shrink-0 text-left"
+                    style={{ width: `${weeks * 24}px` }}
+                  >
+                    {month.label}
                   </span>
                 );
               })}
@@ -86,24 +132,22 @@ export function ContributionGraph({ calendar }: ContributionGraphProps) {
 
             {/* Grid with day labels */}
             <div className="flex items-start gap-1">
-              <div
-                className="flex flex-col gap-[3px] pr-1 text-[9px] text-fg-muted"
-                aria-hidden="true"
-              >
+              <div className="flex flex-col gap-2 pr-1 text-[9px] text-fg-muted" aria-hidden="true">
                 {dayLabels.map((lbl, i) => (
-                  <span key={i} className="h-[12px] leading-[12px] text-left">
+                  <span key={i} className="h-4 text-left leading-4">
                     {lbl}
                   </span>
                 ))}
               </div>
 
               <div
-                className="flex gap-[3px]"
+                className="flex gap-2"
                 role="grid"
                 aria-label="Contributions calendar 53 weeks"
+                data-contribution-grid
               >
                 {calendar.weeks.map((week, wIndex) => (
-                  <div key={wIndex} className="flex flex-col gap-[3px]" role="row">
+                  <div key={wIndex} className="flex flex-col gap-2" role="row">
                     {week.days.map((day) => {
                       const label = `${day.count} contribution${day.count === 1 ? "" : "s"} on ${formatDate(day.date)}`;
                       return (
@@ -112,14 +156,12 @@ export function ContributionGraph({ calendar }: ContributionGraphProps) {
                           type="button"
                           role="gridcell"
                           aria-label={label}
-                          className="size-[12px] rounded-xs transition-transform hover:scale-125 focus:scale-125 focus:outline-xs"
-                          style={{
-                            backgroundColor: `var(--contribution-${day.level})`,
-                          }}
-                          onMouseEnter={() => setActiveDay(day)}
-                          onMouseLeave={() => setActiveDay(null)}
-                          onFocus={() => setActiveDay(day)}
-                          onBlur={() => setActiveDay(null)}
+                          data-contribution-date={day.date}
+                          data-contribution-count={day.count}
+                          className={cn(
+                            "size-4 rounded-xs transition-transform hover:scale-125 focus:scale-125 focus:outline-xs",
+                            levelClass[day.level] ?? levelClass[0],
+                          )}
                         />
                       );
                     })}
@@ -130,35 +172,7 @@ export function ContributionGraph({ calendar }: ContributionGraphProps) {
           </div>
         </div>
 
-        {/* Footer info & legend */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border-default pt-3 text-xs text-fg-muted">
-          <div className="min-h-[1.25rem]">
-            {activeDay ? (
-              <span className="font-medium text-fg-default">
-                {activeDay.count} contribution{activeDay.count === 1 ? "" : "s"} on{" "}
-                {formatDate(activeDay.date)}
-              </span>
-            ) : (
-              <span>Hover or focus a cell to see daily details</span>
-            )}
-          </div>
-
-          <div
-            className="flex items-center gap-1.5 text-[11px]"
-            aria-label="Contribution activity legend"
-          >
-            <span>Less</span>
-            {[0, 1, 2, 3, 4].map((level) => (
-              <span
-                key={level}
-                aria-hidden="true"
-                className="size-[10px] rounded-xs"
-                style={{ backgroundColor: `var(--contribution-${level})` }}
-              />
-            ))}
-            <span>More</span>
-          </div>
-        </div>
+        <ContributionTooltip />
       </div>
     </section>
   );

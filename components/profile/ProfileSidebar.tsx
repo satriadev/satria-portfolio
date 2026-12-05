@@ -24,58 +24,35 @@ type ProfileSidebarProps = {
 export function ProfileSidebar({ profile, stats }: ProfileSidebarProps) {
   return (
     <aside aria-label="Profile information" className="w-full md:w-[296px] md:shrink-0">
-      {/* Mobile top block (< 768px) */}
-      <div className="flex items-center gap-4 md:hidden">
-        <div className="relative size-20 shrink-0 overflow-hidden rounded-full border border-border-default">
+      <div className="flex items-center gap-4 md:block">
+        <div className="relative size-20 shrink-0 overflow-hidden rounded-full border border-border-default bg-bg-subtle shadow-sm md:aspect-square md:size-auto md:w-full md:max-w-[260px]">
           <Image
             src={profile.avatar}
             alt={profile.name}
             fill
-            sizes="80px"
+            sizes="(min-width: 768px) 260px, 80px"
             priority
             className="object-cover"
           />
         </div>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-xl font-semibold leading-tight text-fg-default">
+
+        <div className="min-w-0 flex-1 md:mt-4 md:flex-none">
+          <h1 className="truncate text-xl font-semibold leading-tight text-fg-default md:text-2xl">
             {profile.name}
+          </h1>
+          <p className="truncate text-base font-light text-fg-muted md:text-xl">
+            @{profile.username}
           </p>
-          <p className="truncate text-base font-light text-fg-muted">@{profile.username}</p>
+
           {profile.status && (
-            <div className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-border-default bg-bg-subtle px-2 py-0.5 text-xs text-fg-default">
-              <span aria-hidden="true">{profile.status.emoji}</span>
+            <div className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-border-default bg-bg-subtle px-2 py-0.5 text-xs text-fg-default md:mt-3 md:gap-2 md:rounded-md md:px-3 md:py-1.5">
+              <span aria-hidden="true" className="text-sm">
+                {profile.status.emoji}
+              </span>
               <span className="truncate">{profile.status.text}</span>
             </div>
           )}
         </div>
-      </div>
-
-      {/* Desktop avatar (>= 768px) */}
-      <div className="hidden md:block">
-        <div className="relative aspect-square w-full max-w-[260px] overflow-hidden rounded-full border border-border-default bg-bg-subtle shadow-sm">
-          <Image
-            src={profile.avatar}
-            alt={profile.name}
-            fill
-            sizes="260px"
-            priority
-            className="object-cover"
-          />
-        </div>
-
-        <div className="mt-4">
-          <h1 className="text-2xl font-semibold leading-tight text-fg-default">{profile.name}</h1>
-          <p className="text-xl font-light text-fg-muted">@{profile.username}</p>
-        </div>
-
-        {profile.status && (
-          <div className="mt-3 flex items-center gap-2 rounded-md border border-border-default bg-bg-subtle px-3 py-1.5 text-xs text-fg-default">
-            <span aria-hidden="true" className="text-sm">
-              {profile.status.emoji}
-            </span>
-            <span className="truncate">{profile.status.text}</span>
-          </div>
-        )}
       </div>
 
       {/* Bio */}

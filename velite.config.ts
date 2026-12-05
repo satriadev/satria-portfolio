@@ -116,7 +116,7 @@ export default defineConfig({
         rehypePrettyCode as never,
         {
           theme: {
-            light: "github-light",
+            light: "github-light-high-contrast",
             dark: "github-dark",
           },
           keepBackground: false,

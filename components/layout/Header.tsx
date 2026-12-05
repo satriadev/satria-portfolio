@@ -13,11 +13,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border-default bg-bg-subtle">
       <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center gap-3 px-4 md:px-6">
-        <Link
-          href="/"
-          aria-label={`${site.name} — home`}
-          className="flex shrink-0 items-center gap-2 rounded-md"
-        >
+        <Link href="/" className="flex shrink-0 items-center gap-2 rounded-md">
           <span
             aria-hidden="true"
             className="flex size-8 items-center justify-center rounded-md bg-fg-default text-xs font-semibold text-bg-default"
@@ -27,6 +23,7 @@ export function Header() {
           <span className="hidden text-sm font-semibold text-fg-default sm:inline">
             {site.username}
           </span>
+          <span className="sr-only">{`${site.name} — home`}</span>
         </Link>
 
         <span aria-hidden="true" className="hidden text-fg-muted sm:inline">

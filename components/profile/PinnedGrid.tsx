@@ -13,7 +13,10 @@ export function PinnedGrid({ projects, repoStats }: PinnedGridProps) {
   }
 
   return (
-    <section aria-labelledby="pinned-heading" className="space-y-2">
+    <section
+      aria-labelledby="pinned-heading"
+      className="space-y-2 [contain-intrinsic-size:auto_420px] [content-visibility:auto]"
+    >
       <div className="flex items-center justify-between">
         <h2 id="pinned-heading" className="text-sm font-semibold text-fg-default">
           Pinned

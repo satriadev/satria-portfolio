@@ -8,12 +8,13 @@ import { MarkdownBody } from "@/components/mdx/MarkdownBody";
 import { MDXContent } from "@/components/mdx/MDXContent";
 import { AboutSidebar } from "@/components/repo/AboutSidebar";
 import { ProjectNavigation } from "@/components/repo/ProjectNavigation";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Box } from "@/components/ui/Box";
 import { Button } from "@/components/ui/Button";
 import { Label } from "@/components/ui/Label";
 import { getProfile, getProject, getProjects } from "@/lib/content";
 import { getRepoStats } from "@/lib/github";
-import { site } from "@/lib/site";
+import { createPageMetadata, projectJsonLd } from "@/lib/seo";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -31,10 +32,15 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     return { title: "Project not found" };
   }
 
-  return {
-    title: `${project.title} — ${site.name}`,
+  return createPageMetadata({
+    title: project.title,
     description: project.description,
-  };
+    path: `/repositories/${project.slug}`,
+    type: "article",
+    publishedTime: project.startDate,
+    modifiedTime: project.updatedAt,
+    authors: [getProfile().name],
+  });
 }
 
 export default function ProjectPage({ params }: ProjectPageProps) {
@@ -65,6 +71,7 @@ async function ProjectPageContent({ params }: ProjectPageProps) {
 
   return (
     <>
+      <JsonLd data={projectJsonLd(project, profile)} />
       <div className="mb-4 flex flex-col gap-3">
         <nav aria-label="Breadcrumb" className="text-sm">
           <ol className="flex flex-wrap items-center gap-1.5">

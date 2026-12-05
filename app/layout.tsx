@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { UnderlineNav } from "@/components/layout/UnderlineNav";
+import { site } from "@/lib/site";
 
 import "./globals.css";
 
@@ -13,6 +14,7 @@ const monaSans = localFont({
   weight: "200 900",
   variable: "--font-mona-sans",
   display: "swap",
+  preload: true,
   fallback: ["-apple-system", "Segoe UI", "Noto Sans", "Helvetica", "Arial", "sans-serif"],
 });
 
@@ -26,8 +28,34 @@ const monaspaceNeon = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Personal portfolio of a software and AI engineer.",
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} — Software & AI Engineer`,
+    template: `%s · ${site.name}`,
+  },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    locale: "en_US",
+    title: `${site.name} — Software & AI Engineer`,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — Software & AI Engineer`,
+    description: site.description,
+    creator: `@${site.username}`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -10,13 +10,14 @@ import {
   parseRepositoryFilters,
   toRepositoryListItem,
 } from "@/lib/repositories";
-import { site } from "@/lib/site";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `Repositories — ${site.name}`,
+export const metadata: Metadata = createPageMetadata({
+  title: "Repositories",
   description:
     "Selected software and AI projects by Satria Mahatama, with source code, demos, and technical write-ups.",
-};
+  path: "/repositories",
+});
 
 type RepositoriesPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;

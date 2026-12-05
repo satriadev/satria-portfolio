@@ -40,7 +40,7 @@ test.describe("Overview Page (Phase 3)", () => {
     await expect(contribHeading).toContainText("contributions in the last year");
 
     const srTable = page.locator("table caption");
-    await expect(srTable).toHaveText("Contribution history for the past year");
+    await expect(srTable).toHaveText("Contribution history for the past year, grouped by month");
 
     // README box
     await expect(page.getByText("satriadev / README.md")).toBeVisible();
