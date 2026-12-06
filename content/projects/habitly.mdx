@@ -1,0 +1,48 @@
+---
+title: Habitly
+description: Healthy habit companion for college students with micro-habits, streak shields, XP, and shareable progress cards.
+category: web
+visibility: public
+status: active
+featured: false
+topics:
+  - react
+  - vite
+  - tailwindcss
+  - habit-tracker
+  - recharts
+languages:
+  JavaScript: 99
+  CSS: 1
+role: Front-end developer
+repo: satriadev/Habitly
+demoUrl: https://habitly-invention.vercel.app
+startDate: "2026-06-13"
+updatedAt: "2026-09-30"
+---
+
+Habitly turns healthy routines into a journey instead of a checklist. Students pick a goal, receive realistic micro-habits, and build a streak that survives the occasional missed day.
+
+<Callout type="tip" title="Missing one day is not failure">
+  A streak shield protects progress after a single missed day, so the product rewards returning
+  instead of punishing a normal week.
+</Callout>
+
+## Features
+
+- **Personalized onboarding** — goals for sleep, activity, hydration, mental wellness, nutrition, and screen time.
+- **Daily dashboard** — current streak, streak shields, XP, level, progress, and a weekly summary.
+- **Streak system** — current and longest streaks, with a demo account seeded with 99 days of history.
+- **Share streak** — exports a 1080×1080 card as PNG and uses the Web Share API when available.
+- **Progress analytics** — Recharts graphs, completion rate, activity calendar, and level progress.
+- **Achievements** — six unlockable badges from first step to habit builder.
+- **Accessibility mode** — larger text, high contrast, reduced motion, and focus mode.
+- **Responsive shell** — bottom navigation on mobile and a sidebar on desktop.
+
+## Stack
+
+React 19 with Vite, Tailwind CSS 3, React Router, Lucide icons, Recharts, and html-to-image. State and progress live in Context and `localStorage`, so the prototype runs entirely in the browser without a backend.
+
+<Metric value="99" label="demo streak" hint="pre-seeded history" />
+<Metric value="6" label="achievements" hint="unlockable badges" />
+<Metric value="2" label="streak shields" hint="maximum protection" />

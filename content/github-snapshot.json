@@ -2047,6 +2047,30 @@
     ]
   },
   "repoStats": {
+    "satriadev/Habitly": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-09-30T14:32:52Z",
+      "primaryLanguage": "JavaScript"
+    },
+    "satriadev/IoT-Pemilah-Sampah": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-08-08T10:24:03Z",
+      "primaryLanguage": "Python"
+    },
+    "satriadev/Sistem-antrian-rumah-sakit": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-06-28T17:30:44Z",
+      "primaryLanguage": "CSS"
+    },
+    "satriadev/balinese-vp-trans-cyk-validator": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-03T10:35:58Z",
+      "primaryLanguage": "Jupyter Notebook"
+    },
     "satriadev/kraepelin-test": {
       "stars": 0,
       "forks": 0,
@@ -2059,10 +2083,28 @@
       "pushedAt": "2026-05-21T13:35:48Z",
       "primaryLanguage": "Blade"
     },
+    "satriadev/satria-portfolio": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-05T10:43:19Z",
+      "primaryLanguage": "TypeScript"
+    },
+    "satriadev/satriadev-profile-card": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-06-04T14:45:40Z",
+      "primaryLanguage": "CSS"
+    },
     "satriadev/tanera": {
       "stars": 1,
       "forks": 0,
       "pushedAt": "2026-10-04T15:36:15Z",
+      "primaryLanguage": "TypeScript"
+    },
+    "satriadev/to_do_list_nexjs": {
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-05-20T05:38:21Z",
       "primaryLanguage": "TypeScript"
     }
   }

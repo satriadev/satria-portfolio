@@ -7,7 +7,7 @@ test.describe("Repositories list", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Repositories" })).toBeVisible();
 
     const rows = page.locator("main article");
-    await expect(rows).toHaveCount(3);
+    await expect(rows).toHaveCount(10);
     await expect(page.getByRole("link", { name: "Tanera" })).toBeVisible();
 
     const search = page.getByRole("searchbox", { name: "Find a project" });
@@ -18,11 +18,11 @@ test.describe("Repositories list", () => {
 
     await page.getByRole("button", { name: "Clear filters" }).first().click();
     await expect(page).toHaveURL(/\/repositories$/);
-    await expect(rows).toHaveCount(3);
+    await expect(rows).toHaveCount(10);
 
     await page.getByLabel("Type").selectOption("web");
     await expect(page).toHaveURL(/type=web/);
-    await expect(rows).toHaveCount(2);
+    await expect(rows).toHaveCount(6);
     await expect(page.getByRole("link", { name: "Orris Bloom" })).toBeVisible();
 
     await page.getByRole("button", { name: "Clear filters" }).first().click();
@@ -34,7 +34,7 @@ test.describe("Repositories list", () => {
     await page.getByRole("button", { name: "Clear filters" }).first().click();
     await page.getByLabel("Sort").selectOption("name");
     await expect(page).toHaveURL(/sort=name/);
-    await expect(rows.first()).toContainText("Kraepelin Test");
+    await expect(rows.first()).toContainText("Balinese VP-Trans Validator");
   });
 
   test("shows an empty state and restores results when filters are cleared", async ({ page }) => {
@@ -45,7 +45,7 @@ test.describe("Repositories list", () => {
 
     await page.getByRole("link", { name: "Clear filters" }).click();
     await expect(page).toHaveURL(/\/repositories$/);
-    await expect(page.locator("main article")).toHaveCount(3);
+    await expect(page.locator("main article")).toHaveCount(10);
   });
 });
 

@@ -81,7 +81,7 @@ export function ContributionGraph({ calendar }: ContributionGraphProps) {
   return (
     <section
       aria-labelledby="contributions-heading"
-      className="space-y-2 [contain-intrinsic-size:auto_240px] [content-visibility:auto]"
+      className="space-y-2 [contain-intrinsic-size:auto_200px] [content-visibility:auto]"
     >
       <div className="flex items-center justify-between">
         <h2 id="contributions-heading" className="text-sm font-semibold text-fg-default">
@@ -113,7 +113,7 @@ export function ContributionGraph({ calendar }: ContributionGraphProps) {
         <div className="overflow-x-auto pb-2 pt-1" tabIndex={0} aria-label="Contribution grid">
           <div className="inline-block min-w-full">
             {/* Month labels */}
-            <div className="flex pb-1 pl-7 text-[10px] text-fg-muted" aria-hidden="true">
+            <div className="flex pb-1 pl-8 text-[10px] text-fg-muted" aria-hidden="true">
               {months.map((month, index) => {
                 const next = months[index + 1];
                 const weeks = (next ? next.weekIndex : calendar.weeks.length) - month.weekIndex;
@@ -122,7 +122,7 @@ export function ContributionGraph({ calendar }: ContributionGraphProps) {
                   <span
                     key={`${month.label}-${month.weekIndex}`}
                     className="shrink-0 text-left"
-                    style={{ width: `${weeks * 24}px` }}
+                    style={{ width: `${weeks * 13}px` }}
                   >
                     {month.label}
                   </span>
@@ -132,22 +132,25 @@ export function ContributionGraph({ calendar }: ContributionGraphProps) {
 
             {/* Grid with day labels */}
             <div className="flex items-start gap-1">
-              <div className="flex flex-col gap-2 pr-1 text-[9px] text-fg-muted" aria-hidden="true">
+              <div
+                className="flex w-7 flex-col gap-[3px] pr-1 text-[9px] text-fg-muted"
+                aria-hidden="true"
+              >
                 {dayLabels.map((lbl, i) => (
-                  <span key={i} className="h-4 text-left leading-4">
+                  <span key={i} className="h-[10px] text-left leading-[10px]">
                     {lbl}
                   </span>
                 ))}
               </div>
 
               <div
-                className="flex gap-2"
+                className="flex gap-[3px]"
                 role="grid"
                 aria-label="Contributions calendar 53 weeks"
                 data-contribution-grid
               >
                 {calendar.weeks.map((week, wIndex) => (
-                  <div key={wIndex} className="flex flex-col gap-2" role="row">
+                  <div key={wIndex} className="flex flex-col gap-[3px]" role="row">
                     {week.days.map((day) => {
                       const label = `${day.count} contribution${day.count === 1 ? "" : "s"} on ${formatDate(day.date)}`;
                       return (
@@ -159,7 +162,7 @@ export function ContributionGraph({ calendar }: ContributionGraphProps) {
                           data-contribution-date={day.date}
                           data-contribution-count={day.count}
                           className={cn(
-                            "size-4 rounded-xs transition-transform hover:scale-125 focus:scale-125 focus:outline-xs",
+                            "size-2.5 rounded-xs transition-transform hover:scale-125 focus:scale-125 focus:outline-xs",
                             levelClass[day.level] ?? levelClass[0],
                           )}
                         />

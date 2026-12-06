@@ -1,0 +1,50 @@
+---
+title: Balinese VP-Trans Validator
+description: CFG-to-CNF pipeline and CYK parser that validates Balinese subject-predicate-object sentences.
+category: tools
+visibility: public
+status: active
+featured: false
+topics:
+  - nlp
+  - cyk-parser
+  - context-free-grammar
+  - balinese
+languages:
+  Jupyter Notebook: 60
+  Python: 40
+role: Developer, Group 1
+repo: satriadev/balinese-vp-trans-cyk-validator
+startDate: "2026-12-03"
+updatedAt: "2026-12-03"
+---
+
+An academic parser for Balinese sentences with a transitive verb predicate. It accepts the minimum S–P–O pattern and the extended S–P–O–Ket form by converting a context-free grammar to Chomsky Normal Form and running the CYK algorithm.
+
+<Callout type="note" title="What “valid” means here">
+  A sentence is valid when it can be derived from the group grammar, not when it is judged
+  acceptable by a fluent speaker. Rejected sentences may reflect gaps in the rules or lexicon.
+</Callout>
+
+## How it works
+
+- **Tokenizer** — normalizes and splits sentences with documented rules.
+- **Grammar and lexicon** — rules are loaded from a CFG file and a TSV lexicon, each with stable IDs.
+- **CNF conversion** — records the origin of every generated rule for auditing.
+- **CYK parsing** — fills the chart and backpointers, then counts possible parses.
+- **Tree reconstruction** — maps the parse tree back to the original CFG labels.
+- **Pattern detection** — identifies subject, predicate, object, and adverbial ranges.
+- **Earley cross-check** — an independent recognizer verifies the CYK result.
+- **Evaluation** — reports accuracy, pattern accuracy, tree checks, and timing on 50 sentences.
+
+```bash
+python -m tbo_vptrans.main "I bapa biasane memula jagung di abian." --chart --tree
+```
+
+## Scope
+
+The grammar covers S–P–O and S–P–O–Ket, including PP and time adverbials at the end. It does not cover inversions, passive voice, coordination, two adverbials, morphology, or semantic register. Evaluation is in-sample and labels are student-built, so results are a grammar check rather than a linguistic benchmark.
+
+<Metric value="50" label="evaluation sentences" hint="in-sample" />
+<Metric value="3" label="individual grammars" hint="used as comparisons" />
+<Metric value="2" label="supported patterns" hint="S–P–O and S–P–O–Ket" />

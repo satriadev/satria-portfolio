@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import { getInitials } from "@/lib/utils";
 
 import { ThemeToggle } from "./ThemeToggle";
+import { UnderlineNav } from "./UnderlineNav";
 
 const iconLinkClasses =
   "inline-flex size-8 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-bg-inset hover:text-fg-default";
@@ -82,6 +83,7 @@ export function Header() {
           <ThemeToggle />
         </div>
       </div>
+      <UnderlineNav />
     </header>
   );
 }

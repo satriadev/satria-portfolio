@@ -1,0 +1,45 @@
+---
+title: Satria Portfolio
+description: GitHub-inspired personal portfolio built with Next.js 16, React 19, Tailwind CSS v4, and Velite.
+category: open-source
+visibility: public
+status: active
+featured: false
+topics:
+  - nextjs
+  - react
+  - typescript
+  - tailwindcss
+  - velite
+languages:
+  TypeScript: 94
+  CSS: 4
+  MDX: 2
+role: Designer & developer
+repo: satriadev/satria-portfolio
+startDate: "2026-11-27"
+updatedAt: "2026-12-05"
+---
+
+A personal portfolio that borrows the familiar patterns of a developer platform: a profile sidebar, pinned projects, contribution history, and repository-style detail pages.
+
+<Callout type="note" title="Curated by design">
+  Projects are written as MDX and compiled with Velite. GitHub is only used to enrich cards with
+  live stats, and a local snapshot keeps the site complete when the API is unavailable.
+</Callout>
+
+## Highlights
+
+- **Repository-shaped interface** — overview, repositories, and experience pages share the same navigation and visual language.
+- **MDX project pages** — every case study has typed frontmatter, custom callouts, metrics, and syntax-highlighted code.
+- **Live GitHub data** — stars, forks, and last push dates come from a cached GraphQL request with a snapshot fallback.
+- **Accessible by default** — one h1 per page, visible focus rings, a skip link, and labelled controls.
+- **Light and dark themes** — colors are defined once as CSS tokens and reused across every surface.
+
+## Stack
+
+Next.js 16 with the App Router, React 19, strict TypeScript, and Tailwind CSS v4. Content is validated by Zod through Velite, code blocks are highlighted with Shiki, and the site deploys to Vercel.
+
+<Metric value="3" label="primary pages" hint="overview, repositories, experience" />
+<Metric value="2" label="color themes" hint="light and dark" />
+<Metric value="1" label="GitHub request" hint="batched and cached hourly" />

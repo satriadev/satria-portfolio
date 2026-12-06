@@ -17,7 +17,7 @@ export function UnderlineNav() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Primary" className="border-b border-border-default bg-bg-default">
+    <nav aria-label="Primary" className="border-t border-border-default bg-bg-subtle">
       <div className="mx-auto flex w-full max-w-[1280px] items-center gap-1 overflow-x-auto px-4 md:px-6">
         {navigation.map((item) => {
           const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);

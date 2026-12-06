@@ -1,0 +1,52 @@
+---
+title: IoT Smart Waste Classifier
+description: Edge AI waste bin that classifies organic and non-organic items with a quantized MobileNetV2 model.
+category: ai-ml
+visibility: public
+status: active
+featured: false
+topics:
+  - edge-ai
+  - tensorflow-lite
+  - mobilenetv2
+  - computer-vision
+  - iot
+languages:
+  Python: 100
+role: ML engineer
+repo: satriadev/IoT-Pemilah-Sampah
+startDate: "2026-07-25"
+updatedAt: "2026-08-08"
+---
+
+A smart waste bin concept that uses computer vision to separate organic and non-organic waste. A distance sensor detects when an item arrives, then an on-device model classifies the image before the bin gives the user feedback.
+
+<Callout type="note" title="Current status">
+  Detection with the HC-SR04 sensor and image classification with MobileNetV2 are complete. The
+  remaining hardware integration connects those results to the sorting mechanism.
+</Callout>
+
+## Model
+
+- **Architecture** — MobileNetV2 with transfer learning.
+- **Input** — 224 × 224 × 3 RGB images.
+- **Output** — two classes: organic and non-organic.
+- **Deployment format** — TensorFlow Lite INT8, about 3.5 MB.
+- **Test accuracy** — roughly 85%.
+- **Training** — 15 epochs, batch size 32, Adam at 0.001, with rotation, shift, zoom, flip, and brightness augmentation.
+
+## Dataset and pipeline
+
+The model trains on about 25,000 images from the Kaggle Waste Classification dataset, split 70% train, 15% validation, and 15% test. Inference runs in Python with OpenCV, and the project includes scripts for testing a still image or a laptop webcam.
+
+```bash
+python test_webcam.py
+```
+
+## Stack
+
+Python, TensorFlow and Keras, MobileNetV2, TensorFlow Lite, OpenCV, NumPy, and Matplotlib. The target deployment is an edge device where the quantized model can run without a network round trip.
+
+<Metric value="85%" label="test accuracy" hint="two-class classifier" />
+<Metric value="3.5 MB" label="quantized model" hint="TensorFlow Lite INT8" />
+<Metric value="25k" label="training images" hint="Kaggle waste dataset" />

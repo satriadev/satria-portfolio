@@ -1,0 +1,56 @@
+---
+title: Hospital Triage Queue
+description: FastAPI emergency-room queue that orders patients by triage severity with a min heap and linked-list history.
+category: web
+visibility: public
+status: active
+featured: false
+topics:
+  - fastapi
+  - priority-queue
+  - data-structures
+  - tailwindcss
+languages:
+  CSS: 47
+  HTML: 24
+  JavaScript: 21
+  Python: 9
+role: Backend & data structures
+repo: satriadev/Sistem-antrian-rumah-sakit
+startDate: "2026-06-02"
+updatedAt: "2026-06-28"
+---
+
+A web-based queue for a hospital emergency department. Patients are ranked by triage severity, so critical cases move ahead of stable ones even when they arrive later.
+
+## Data structures
+
+- **Min heap** — the active queue, ordered by triage level and arrival time.
+- **Doubly linked list** — completed visits, kept in treatment order.
+- **Linear search** — finds a patient by name in the history.
+
+## Features
+
+- **Patient registration** — captures identity, complaint, and a triage level from 1 to 5.
+- **Priority queue** — automatically promotes the most urgent patient.
+- **Call next patient** — removes the highest-priority case and records the visit.
+- **Treatment history** — browse completed visits and search by name.
+- **Clear history** — removes all stored visits after confirmation.
+
+## Triage levels
+
+| Level | Category   | Meaning                          |
+| ----- | ---------- | -------------------------------- |
+| 1     | Critical   | Life-threatening, immediate care |
+| 2     | Emergency  | Serious condition, high priority |
+| 3     | Urgent     | Needs fast treatment             |
+| 4     | Minor      | Stable, can wait                 |
+| 5     | Non-urgent | No immediate care required       |
+
+## Stack
+
+FastAPI and Pydantic on the backend, with vanilla JavaScript, HTML, and Tailwind CSS v4 on the frontend. The API exposes endpoints for registering patients, listing the queue, calling the next patient, reading history, and clearing it.
+
+<Metric value="5" label="triage levels" hint="priority from critical to non-urgent" />
+<Metric value="5" label="API endpoints" hint="register, queue, process, history, clear" />
+<Metric value="2" label="core structures" hint="min heap and doubly linked list" />

@@ -4,7 +4,6 @@ import localFont from "next/font/local";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
-import { UnderlineNav } from "@/components/layout/UnderlineNav";
 import { site } from "@/lib/site";
 
 import "./globals.css";
@@ -74,7 +73,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             Skip to content
           </a>
           <Header />
-          <UnderlineNav />
           <main id="main-content" className="flex-1">
             {children}
           </main>

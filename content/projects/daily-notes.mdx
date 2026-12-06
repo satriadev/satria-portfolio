@@ -1,0 +1,41 @@
+---
+title: Daily Notes
+description: Next.js notes app with Prisma and SQLite, optimistic updates, and full CRUD across dynamic routes.
+category: web
+visibility: public
+status: active
+featured: false
+topics:
+  - nextjs
+  - typescript
+  - prisma
+  - sqlite
+  - crud
+languages:
+  TypeScript: 99
+  JavaScript: 1
+role: Developer
+repo: satriadev/to_do_list_nexjs
+startDate: "2026-05-19"
+updatedAt: "2026-05-20"
+---
+
+A daily notes application built to practise the full CRUD loop in the Next.js App Router. Notes persist in SQLite through Prisma, and the interface updates optimistically before the server responds.
+
+## Features
+
+- **Create and edit** — add notes and update them on a dynamic `/notes/[id]` route.
+- **Delete and complete** — remove a note or toggle it as done.
+- **Progress summary** — shows completed notes against the total.
+- **Bulk cleanup** — deletes every completed note in one action.
+- **Optimistic updates** — the UI changes immediately and reconciles with the response.
+- **Hydration-safe rendering** — server and client output stay consistent.
+- **REST API** — route handlers own persistence instead of a separate backend.
+
+## Stack
+
+Next.js 15 with the App Router, TypeScript, Tailwind CSS, Prisma 7, and SQLite through the better-sqlite3 adapter. A custom `useNotes` hook keeps state changes in one place.
+
+<Metric value="4" label="CRUD operations" hint="create, read, update, delete" />
+<Metric value="1" label="database" hint="SQLite through Prisma" />
+<Metric value="0" label="separate backends" hint="route handlers only" />
