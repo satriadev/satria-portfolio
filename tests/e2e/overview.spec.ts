@@ -30,9 +30,9 @@ test.describe("Overview Page (Phase 3)", () => {
     await expect(pinnedSection).toBeVisible();
     const repoCards = pinnedSection.locator("article");
     await expect(repoCards).toHaveCount(3);
-    await expect(pinnedSection.getByText("RAG Assistant")).toBeVisible();
-    await expect(pinnedSection.getByText("DevPulse CLI")).toBeVisible();
-    await expect(pinnedSection.getByText("Fintech Fraud Engine")).toBeVisible();
+    await expect(pinnedSection.getByText("Tanera")).toBeVisible();
+    await expect(pinnedSection.getByText("Orris Bloom")).toBeVisible();
+    await expect(pinnedSection.getByText("Kraepelin Test")).toBeVisible();
 
     // Contribution Graph with screen reader accessibility
     const contribHeading = page.locator("#contributions-heading");

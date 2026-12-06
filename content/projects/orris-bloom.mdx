@@ -1,0 +1,53 @@
+---
+title: Orris Bloom
+description: Laravel florist storefront with a tag-based catalog, guest checkout, and Midtrans Snap payments with real-time webhook fulfilment.
+category: web
+visibility: public
+status: active
+featured: true
+pinnedOrder: 2
+topics:
+  - laravel
+  - php
+  - blade
+  - midtrans
+  - ecommerce
+languages:
+  Blade: 69
+  PHP: 29
+  CSS: 1
+  JavaScript: 1
+role: Full-stack developer
+repo: satriadev/orris-bloom
+startDate: "2026-02-25"
+updatedAt: "2026-05-21"
+---
+
+Orris Bloom is a florist storefront built with Laravel. Customers browse a tagged catalog, check out as guests, and pay through Midtrans Snap — including QRIS, e-wallets, and bank transfer.
+
+<Callout type="tip" title="Guest-first checkout">
+  No account is required to buy. The admin dashboard is the only authenticated area.
+</Callout>
+
+## Features
+
+- **Catalog with filtering** — products are connected to tags through a many-to-many relation.
+- **Guest checkout** — the storefront captures shipping details without registration.
+- **Midtrans Snap** — one integration covers cards, QRIS, GoPay, and bank transfer.
+- **Stock decrement** — inventory is reduced only after a payment is confirmed.
+- **Webhook fulfilment** — `/api/midtrans/webhook` updates transaction state in real time.
+- **Admin dashboard** — manage products, tags, stock, and transactions behind Laravel Breeze auth.
+
+## Payment flow
+
+1. The customer submits the checkout form and a transaction row is created.
+2. The server requests a Snap token and renders the payment page.
+3. Midtrans calls the webhook with the final status.
+4. The handler verifies the signature, marks the transaction, and decrements stock exactly once.
+
+## Stack
+
+Laravel 11 with Blade, Tailwind CSS, and Alpine.js on the front end, MySQL for storage, Laravel Breeze for admin authentication, and Midtrans Snap for payments. Product images are served from the public storage disk.
+
+<Metric value="0" label="accounts needed to buy" hint="guest checkout" />
+<Metric value="1" label="webhook endpoint" hint="real-time transaction status" />

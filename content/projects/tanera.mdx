@@ -1,0 +1,63 @@
+---
+title: Tanera
+description: Hyperlocal food platform where neighbors sell or barter harvests, with an AI plant doctor and weather-aware delivery.
+category: ai-ml
+visibility: public
+status: active
+featured: true
+pinnedOrder: 1
+topics:
+  - multimodal-llm
+  - urban-farming
+  - nextjs
+  - supabase
+  - postgis
+languages:
+  TypeScript: 80
+  PLpgSQL: 19
+  CSS: 1
+role: Full-stack engineer, Gelokk Team
+repo: satriadev/tanera
+demoUrl: https://tanera.vercel.app
+startDate: "2026-10-01"
+updatedAt: "2026-10-04"
+---
+
+Tanera is a hyperlocal food ecosystem for urban neighborhoods. Every account is a **prosumer** — a producer and a consumer at the same time — and every harvest can move through two equal trade modes: cash sale or direct barter.
+
+<Callout type="tip" title="AI never decides alone">
+  Gemini-powered features suggest, diagnose, and mediate. Prices, ownership, and payouts stay with
+  the people involved.
+</Callout>
+
+## What it does
+
+- **Marketplace** — publish harvests as sell-only, barter-only, or both, filtered by distance.
+- **AI Plant Doctor** — diagnose a plant from a photo and get organic treatment steps.
+- **Logistics & weather** — delivery suggestions adapt to BMKG forecasts, with Open-Meteo as a fallback.
+- **Trust & escrow** — reputation scoring, escrow, and digital agreements for barter.
+- **Community forum** — local growing knowledge is written down instead of staying oral.
+
+## Architecture
+
+Next.js App Router with Server Actions, React 19, and strict TypeScript. Data lives in Supabase Postgres with PostGIS for radius queries and row level security for tenant isolation. Transactions that touch ownership run as atomic database functions, and AI calls are rate limited with validated, labeled output.
+
+```typescript
+const forecast = await getDeliveryForecast({ origin, destination, scheduledAt });
+
+if (forecast.heavyRain) {
+  suggestPacking({ crop, rainIntensity: forecast.intensity });
+}
+```
+
+## Context
+
+Built by **Gelokk Team** (Universitas Udayana) for the FIK FAIR 2026 hackathon at UPN "Veteran" Jakarta under the theme _IGNITE: Inspiring Growth, Networking, Innovation, Technology, and Exploration_.
+
+<Metric value="6" label="product modules" hint="auth, marketplace, escrow, logistics, forum, AI" />
+<Metric
+  value="4"
+  label="AI features"
+  hint="plant doctor, forum assistant, barter arbiter, logistics"
+/>
+<Metric value="2" label="trade modes" hint="cash or barter" />

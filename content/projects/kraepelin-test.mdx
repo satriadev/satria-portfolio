@@ -1,0 +1,57 @@
+---
+title: Kraepelin Test
+description: Browser-based Kraepelin (koran) trainer with unlimited random sums, an accurate five-minute timer, and instant accuracy scoring.
+category: web
+visibility: public
+status: active
+featured: true
+pinnedOrder: 3
+topics:
+  - vanilla-js
+  - vite
+  - education
+  - keyboard-input
+languages:
+  JavaScript: 44
+  CSS: 32
+  HTML: 24
+role: Creator
+repo: satriadev/kraepelin-test
+demoUrl: https://kraepelin-stis.vercel.app
+startDate: "2026-10-18"
+updatedAt: "2026-10-19"
+---
+
+A focused practice tool for the Kraepelin (koran) test used in Indonesian admissions and psychological assessments. It runs one five-minute session with unlimited generated sums and no scrolling, submitting, or reloading.
+
+<Callout type="note" title="One screen, one task">
+  The next question appears the moment an answer is entered, so the session keeps the rhythm of the
+  paper test.
+</Callout>
+
+## Features
+
+- **Unlimited questions** — random sums from 1–99 plus 1–99, answered with the units digit only.
+- **Accurate timer** — remaining time is derived from `Date.now()` against a fixed deadline, so throttled timers cannot stretch the session.
+- **Keyboard and touch** — number keys and the numpad work, with an on-screen keypad for phones.
+- **Instant feedback** — correct and incorrect answers are shown immediately.
+- **Session summary** — correct, wrong, total, accuracy, and score, with a replay button.
+
+## Timer and scoring
+
+```js
+const deadline = Date.now() + 5 * 60 * 1000;
+const remaining = Math.max(0, deadline - Date.now());
+
+function check(answer, a, b) {
+  return answer === (a + b) % 10;
+}
+```
+
+## Stack
+
+Vite with vanilla JavaScript, no framework, and hand-written CSS for the glassmorphism dark theme. The production bundle is static and deploys to Vercel.
+
+<Metric value="5 min" label="session length" />
+<Metric value="Unlimited" label="generated questions" />
+<Metric value="0" label="runtime dependencies" />

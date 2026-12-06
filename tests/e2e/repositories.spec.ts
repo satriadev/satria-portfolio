@@ -8,33 +8,33 @@ test.describe("Repositories list", () => {
 
     const rows = page.locator("main article");
     await expect(rows).toHaveCount(3);
-    await expect(page.getByRole("link", { name: "RAG Assistant" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Tanera" })).toBeVisible();
 
     const search = page.getByRole("searchbox", { name: "Find a project" });
-    await search.fill("devpulse");
-    await expect(page).toHaveURL(/q=devpulse/);
+    await search.fill("kraepelin");
+    await expect(page).toHaveURL(/q=kraepelin/);
     await expect(rows).toHaveCount(1);
-    await expect(page.getByRole("link", { name: "DevPulse CLI" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Kraepelin Test" })).toBeVisible();
 
     await page.getByRole("button", { name: "Clear filters" }).first().click();
     await expect(page).toHaveURL(/\/repositories$/);
     await expect(rows).toHaveCount(3);
 
-    await page.getByLabel("Type").selectOption("client");
-    await expect(page).toHaveURL(/type=client/);
-    await expect(rows).toHaveCount(1);
-    await expect(page.getByRole("link", { name: "Fintech Fraud Engine" })).toBeVisible();
+    await page.getByLabel("Type").selectOption("web");
+    await expect(page).toHaveURL(/type=web/);
+    await expect(rows).toHaveCount(2);
+    await expect(page.getByRole("link", { name: "Orris Bloom" })).toBeVisible();
 
     await page.getByRole("button", { name: "Clear filters" }).first().click();
-    await page.getByLabel("Language").selectOption("Go");
-    await expect(page).toHaveURL(/lang=Go/);
+    await page.getByLabel("Language").selectOption("PHP");
+    await expect(page).toHaveURL(/lang=PHP/);
     await expect(rows).toHaveCount(1);
-    await expect(page.getByRole("link", { name: "DevPulse CLI" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Orris Bloom" })).toBeVisible();
 
     await page.getByRole("button", { name: "Clear filters" }).first().click();
     await page.getByLabel("Sort").selectOption("name");
     await expect(page).toHaveURL(/sort=name/);
-    await expect(rows.first()).toContainText("DevPulse CLI");
+    await expect(rows.first()).toContainText("Kraepelin Test");
   });
 
   test("shows an empty state and restores results when filters are cleared", async ({ page }) => {
@@ -55,50 +55,39 @@ test.describe("Project detail", () => {
     context,
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.goto("/repositories/rag-assistant");
+    await page.goto("/repositories/kraepelin-test");
 
     const h1s = page.locator("h1");
     await expect(h1s).toHaveCount(1);
-    await expect(h1s).toHaveText("RAG Assistant");
+    await expect(h1s).toHaveText("Kraepelin Test");
 
     await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("satriadev");
     await expect(page.getByText("Public", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Live demo" }).first()).toHaveAttribute(
       "href",
-      "https://rag-demo.example.com",
+      "https://kraepelin-stis.vercel.app",
     );
     await expect(page.getByRole("link", { name: "View source" })).toHaveAttribute(
       "href",
-      "https://github.com/satriadev/rag-assistant",
+      "https://github.com/satriadev/kraepelin-test",
     );
 
     const about = page.locator('aside[aria-label="Project details"]');
     await expect(about.getByText("About", { exact: true })).toBeVisible();
     await expect(about.getByRole("heading", { name: "Languages" })).toBeVisible();
-    await expect(about.getByText("TypeScript")).toBeVisible();
+    await expect(about.getByText("JavaScript").first()).toBeVisible();
 
-    await expect(page.getByText("Design principle")).toBeVisible();
-    await expect(page.getByText("p95 retrieval latency")).toBeVisible();
+    await expect(page.getByText("One screen, one task")).toBeVisible();
+    await expect(page.getByText("session length")).toBeVisible();
 
     const copyButton = page.getByRole("button", { name: "Copy code" });
     await expect(copyButton).toBeVisible();
     await copyButton.click();
     await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("hybridSearch");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("deadline");
 
     const navigation = page.getByRole("navigation", { name: "Project navigation" });
     await expect(navigation).toBeVisible();
-    await expect(navigation.getByRole("link", { name: /Next.*DevPulse CLI/ })).toBeVisible();
-  });
-
-  test("hides the source link for private projects", async ({ page }) => {
-    await page.goto("/repositories/fintech-fraud-engine");
-
-    await expect(
-      page.getByRole("heading", { level: 1, name: "Fintech Fraud Engine" }),
-    ).toBeVisible();
-    await expect(page.getByText("Private", { exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: "View source" })).toHaveCount(0);
-    await expect(page.getByText("Confidentiality")).toBeVisible();
+    await expect(navigation.getByRole("link", { name: /Next.*Tanera/ })).toBeVisible();
   });
 });

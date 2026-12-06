@@ -46,12 +46,12 @@ test.describe("SEO metadata", () => {
     request,
   }) => {
     const siteUrl = await resolveSiteUrl(request);
-    await page.goto("/repositories/rag-assistant");
+    await page.goto("/repositories/tanera");
 
-    await expect(page).toHaveTitle("RAG Assistant · Satria Mahatama");
+    await expect(page).toHaveTitle("Tanera · Satria Mahatama");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      `${siteUrl}/repositories/rag-assistant`,
+      `${siteUrl}/repositories/tanera`,
     );
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
     await expect(page.locator('meta[property="article:published_time"]')).toHaveCount(1);
@@ -59,11 +59,11 @@ test.describe("SEO metadata", () => {
     const jsonLd = await page.locator('script[type="application/ld+json"]').first().textContent();
     const data = JSON.parse(jsonLd ?? "{}") as { "@type"?: string; name?: string };
     expect(data["@type"]).toBe("SoftwareSourceCode");
-    expect(data.name).toBe("RAG Assistant");
+    expect(data.name).toBe("Tanera");
   });
 
   test("every public page has exactly one h1", async ({ page }) => {
-    for (const path of ["/", "/repositories", "/repositories/rag-assistant", "/experience"]) {
+    for (const path of ["/", "/repositories", "/repositories/tanera", "/experience"]) {
       await page.goto(path);
       await expect(page.locator("h1"), `h1 count on ${path}`).toHaveCount(1);
     }
@@ -80,7 +80,7 @@ test.describe("Discovery routes", () => {
     expect(body).toContain(`<loc>${siteUrl}/</loc>`);
     expect(body).toContain(`<loc>${siteUrl}/repositories</loc>`);
     expect(body).toContain(`<loc>${siteUrl}/experience</loc>`);
-    expect(body).toContain(`<loc>${siteUrl}/repositories/rag-assistant</loc>`);
+    expect(body).toContain(`<loc>${siteUrl}/repositories/tanera</loc>`);
   });
 
   test("robots allows crawling and points to the sitemap", async ({ request }) => {

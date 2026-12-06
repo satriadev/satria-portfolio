@@ -38,12 +38,12 @@ describe("content helpers", () => {
   });
 
   it("retrieves a project by slug", () => {
-    const project = getProject("rag-assistant");
+    const project = getProject("tanera");
     expect(project).toBeDefined();
-    expect(project?.title).toBe("RAG Assistant");
+    expect(project?.title).toBe("Tanera");
     expect(project?.category).toBe("ai-ml");
     expect(project?.visibility).toBe("public");
-    expect(project?.languages.TypeScript).toBe(55);
+    expect(project?.languages.TypeScript).toBe(80);
   });
 
   it("identifies pinned and featured projects", () => {
