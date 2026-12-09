@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Installed agent skills.
     ".agents/**",
+    // Generated content output and agent runtime files.
+    ".velite/**",
+    ".github/modernize/**",
   ]),
 ]);
 
