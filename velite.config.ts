@@ -58,7 +58,14 @@ const projects = defineCollection({
       role: s.string().optional(),
       repo: s.string().optional(),
       demoUrl: s.string().url().optional(),
-      cover: s.string().optional(),
+      // Optional project mockup. Put the file in public/ and use a path such as "/projects/tanera.webp".
+      cover: s
+        .string()
+        .regex(
+          /^\/[^\s]+\.(?:png|jpe?g|webp|avif)$/i,
+          "cover must be a local image path, for example /projects/tanera.webp",
+        )
+        .optional(),
       startDate: s.isodate(),
       updatedAt: s.isodate(),
       body: s.mdx(),

@@ -30,6 +30,7 @@ export type RepositoryListItem = {
   topics: string[];
   languages: Record<string, number>;
   repo?: string;
+  cover?: string;
   updatedAt: string;
 };
 
@@ -86,6 +87,7 @@ export function toRepositoryListItem(project: Project): RepositoryListItem {
     topics: [...project.topics],
     languages: { ...project.languages },
     repo: project.repo,
+    cover: project.cover,
     updatedAt: project.updatedAt,
   };
 }
