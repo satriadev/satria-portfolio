@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { MarkdownBody } from "@/components/mdx/MarkdownBody";
 import { MDXContent } from "@/components/mdx/MDXContent";
 import { AboutSidebar } from "@/components/repo/AboutSidebar";
+import { ProjectMockup } from "@/components/repo/ProjectMockup";
 import { ProjectNavigation } from "@/components/repo/ProjectNavigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Box } from "@/components/ui/Box";
@@ -130,6 +131,16 @@ async function ProjectPageContent({ params }: ProjectPageProps) {
           </div>
         </div>
       </div>
+
+      {project.cover ? (
+        <ProjectMockup
+          src={project.cover}
+          alt={`${project.title} mockup`}
+          priority
+          sizes="(min-width: 1024px) 896px, 100vw"
+          className="mb-6 max-w-4xl"
+        />
+      ) : null}
 
       <div className="mb-4 border-b border-border-default">
         <span

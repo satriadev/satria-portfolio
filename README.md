@@ -31,6 +31,16 @@ Open [http://localhost:3000](http://localhost:3000).
 | `pnpm format`       | Format files with Prettier      |
 | `pnpm format:check` | Check formatting with Prettier  |
 
+## Project mockups
+
+Project images are optional. Put the image in `public/projects/`, then add a `cover` path to the project frontmatter:
+
+```yaml
+cover: /projects/tanera.webp
+```
+
+When `cover` is omitted, repository rows render exactly as before without an image.
+
 ## Documentation
 
 - [`PRD.md`](./PRD.md) — product requirements and implementation phases

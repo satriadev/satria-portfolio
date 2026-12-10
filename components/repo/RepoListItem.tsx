@@ -2,12 +2,14 @@ import { RepoForkedIcon, StarIcon } from "@primer/octicons-react";
 import Link from "next/link";
 
 import { LanguageDot } from "@/components/repo/LanguageDot";
+import { ProjectMockup } from "@/components/repo/ProjectMockup";
 import { Button } from "@/components/ui/Button";
 import { Label } from "@/components/ui/Label";
 import { RelativeTime } from "@/components/ui/RelativeTime";
 import { TopicTag } from "@/components/ui/TopicTag";
 import type { RepoStats } from "@/lib/github";
 import type { RepositoryListItem } from "@/lib/repositories";
+import { cn } from "@/lib/utils";
 
 type RepoListItemProps = {
   project: RepositoryListItem;
@@ -71,14 +73,18 @@ export function RepoListItem({ project, stats }: RepoListItemProps) {
         </div>
       </div>
 
-      <div className="shrink-0">
+      <div className={cn("shrink-0", project.cover && "sm:w-56 lg:w-64")}>
+        {project.cover ? (
+          <ProjectMockup src={project.cover} alt={`${project.title} mockup`} className="mb-3" />
+        ) : null}
+
         {canLinkToSource ? (
           <Button
             href={`https://github.com/${project.repo}`}
             target="_blank"
             rel="noopener noreferrer"
             size="sm"
-            className="w-full sm:w-auto"
+            className={cn("w-full", !project.cover && "sm:w-auto")}
           >
             <StarIcon size={14} className="text-fg-muted" />
             <span>Star</span>
